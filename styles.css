@@ -109,3 +109,35 @@ h3 { margin: 23px 0 14px; font-size: clamp(27px, 3vw, 37px); line-height: 1.08; 
   .project-visual { min-height: 270px; }.browser-card { width: 78%; }
   .site-footer span { display: none; }
 }
+
+/* Animated name mark in the top navigation */
+.animated-wordmark {
+  position: relative;
+  font-size: 16px;
+  letter-spacing: -.065em;
+  background: linear-gradient(105deg, var(--ink) 0%, var(--ink) 38%, #b85334 50%, var(--ink) 62%, var(--ink) 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: name-shimmer 5s ease-in-out infinite;
+}
+.animated-wordmark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -5px;
+  height: 2px;
+  background: var(--orange);
+  transition: right .28s ease;
+}
+.animated-wordmark:hover::after, .animated-wordmark:focus-visible::after { right: 0; }
+@keyframes name-shimmer {
+  0%, 70%, 100% { background-position: 100% 0; }
+  35% { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated-wordmark { animation: none; }
+}
